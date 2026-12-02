@@ -1,3 +1,4 @@
+import scala.annotation.nowarn
 import scala.io.Source
 
 @main def problem02(): Unit =
@@ -12,6 +13,7 @@ import scala.io.Source
       val toIndex = pattern.indexOf(to)
       (toIndex + pattern.length - fromIndex) % pattern.length
 
+  @nowarn("msg=not.*?exhaustive")
   def totalDistance(sequence: Vector[Char]): Long =
     sequence.prepended('r').sliding(2).map {
       case Vector(from, to) => distance(from, to).toLong
